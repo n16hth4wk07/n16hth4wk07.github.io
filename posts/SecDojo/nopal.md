@@ -1,3 +1,9 @@
+---
+layout: post
+redirect_from:
+  - /posts/echoCTF/nopal.html
+  - /posts/echoCTF/nopal
+---
 ![image](https://user-images.githubusercontent.com/87468669/220216679-cc40eab0-fe62-46bb-84a0-25f4c3074390.png)
 
 first enumeration with nmap

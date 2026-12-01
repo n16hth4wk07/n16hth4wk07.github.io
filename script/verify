@@ -60,9 +60,18 @@ def main():
         # silently loses the .prose wrapper -> raw, unstyled HTML body. Guard it.
         post_html = [p for p in pages
                      if p.relative_to(site).parts[0] == "posts" and p.name != "index.html"]
+        # jekyll-redirect-from stubs live under posts/ too, but are meta-refresh pages.
         unstyled = [str(p.relative_to(site)) for p in post_html
-                    if 'class="prose"' not in p.read_text()]
+                    if 'class="prose"' not in p.read_text()
+                    and 'http-equiv="refresh"' not in p.read_text()]
         checks.append(check("posts use prose layout", not unstyled, unstyled[:3]))
+
+        # Renamed sections must keep their old URLs alive (jekyll-redirect-from stubs),
+        # otherwise every inbound link to the previous path 404s.
+        legacy = {"posts/echoCTF": ["index.html", "alister.html", "doorknob.html", "nopal.html"]}
+        dead = [f"{d}/{f}" for d, files in legacy.items() for f in files
+                if not (site / d / f).exists()]
+        checks.append(check("legacy section urls redirect", not dead, dead[:3]))
 
         broken = []
         for page in pages:

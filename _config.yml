@@ -22,6 +22,7 @@ plugins:
   - jekyll-sitemap
   - jekyll-optional-front-matter
   - jekyll-relative-links
+  - jekyll-redirect-from
 
 defaults:
   - scope:

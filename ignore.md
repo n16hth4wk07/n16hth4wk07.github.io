@@ -8,7 +8,7 @@ title: Home
   <a href="/posts/Hackmyvm/index.html">[ HACKMYVM ]</a>
   <a href="/posts/vulnhub/index.html">[ VULNHUB ]</a>
   <a href="/posts/PTD/index.html">[ PWN2DAWN ]</a>
-  <a href="/posts/echoCTF/index.html">[ ECHOCTF ]</a>
+  <a href="/posts/SecDojo/index.html">[ SECDOJO ]</a>
   <a href="/posts/Article/index.html">[ ARTICLES ]</a>
 </nav>
 

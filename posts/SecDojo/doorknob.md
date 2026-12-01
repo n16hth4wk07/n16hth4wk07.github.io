@@ -1,3 +1,9 @@
+---
+layout: post
+redirect_from:
+  - /posts/echoCTF/doorknob.html
+  - /posts/echoCTF/doorknob
+---
 ![image](https://user-images.githubusercontent.com/87468669/220096951-8e2942d4-d16d-43b8-8660-fd9da5f35f94.png)
 
 first enumeration with nmap
