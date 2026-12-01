@@ -9,7 +9,7 @@ title: Home
   <a class="qbtn" href="/posts/Hackmyvm/"><span>HackMyVm</span><b>5</b></a>
   <a class="qbtn" href="/posts/vulnhub/"><span>VulnHub</span><b>4</b></a>
   <a class="qbtn" href="/posts/PTD/"><span>PwnTillDawn</span><b>17</b></a>
-  <a class="qbtn" href="/posts/SecDojo/"><span>SecDojo</span><b>3</b></a>
+  <a class="qbtn" href="/posts/SecDojo/"><span>SecDojo</span><b>11</b></a>
   <a class="qbtn" href="/posts/Article/"><span>Articles</span><b>10</b></a>
 </div>
 
