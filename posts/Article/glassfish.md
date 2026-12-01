@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title : nighthawk - Glassfish - Authenticated RCE Manual exploit
 ---
 

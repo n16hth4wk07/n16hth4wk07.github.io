@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title : nighthawk - Installing Sliver C2 framework
 ---
 

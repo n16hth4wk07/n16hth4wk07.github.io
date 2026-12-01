@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title : nighthawk - Text4Shell  - Apache Text4Shell manual exploit
 ---
 

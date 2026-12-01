@@ -56,6 +56,14 @@ def main():
                       for p in (ROOT / "posts").rglob("*.md") if p.name != "index.md")),
         ]
 
+        # A post that overrides its layout in front matter (e.g. `layout: default`)
+        # silently loses the .prose wrapper -> raw, unstyled HTML body. Guard it.
+        post_html = [p for p in pages
+                     if p.relative_to(site).parts[0] == "posts" and p.name != "index.html"]
+        unstyled = [str(p.relative_to(site)) for p in post_html
+                    if 'class="prose"' not in p.read_text()]
+        checks.append(check("posts use prose layout", not unstyled, unstyled[:3]))
+
         broken = []
         for page in pages:
             html = re.sub(r"<pre.*?</pre>", "", page.read_text(), flags=re.S)   # skip escaped dumps

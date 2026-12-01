@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title : n16hth4wk - abcccyberhackathon CTF 2022 Writeup
 ---
 

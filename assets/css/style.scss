@@ -287,7 +287,7 @@ img{max-width:100%}
 .toc a:hover,.toc a.active{color:var(--red-bright)}
 .toc a.active{font-weight:600}
 
-.prose{max-width:78ch;min-width:0;font-size:16px;color:var(--ink-dim)}
+.prose{max-width:78ch;min-width:0;font-size:16px;color:var(--ink-dim);overflow-wrap:break-word}
 .prose > *:first-child{margin-top:0}
 .prose h1,.prose h2,.prose h3,.prose h4{color:#fff;font-family:var(--display);line-height:1.25;letter-spacing:-.01em;scroll-margin-top:110px}
 .prose h1{font-size:30px;margin:40px 0 14px}
@@ -310,14 +310,14 @@ img{max-width:100%}
 .prose blockquote p:last-child{margin:0}
 .prose code{
   font-family:var(--mono);font-size:.87em;background:var(--code-bg);border:1px solid var(--line);
-  border-radius:6px;padding:.14em .40em;color:#ffb3bd;
+  border-radius:6px;padding:.14em .40em;color:#ffb3bd;overflow-wrap:anywhere;
 }
 .prose pre{
   background:var(--code-bg);border:1px solid var(--line);border-left:3px solid var(--red);
   border-radius:12px;padding:16px 18px;overflow-x:auto;margin:18px 0;
   box-shadow:inset 0 0 40px rgba(215,38,61,.05);
 }
-.prose pre code{background:none;border:0;padding:0;color:#e4dfd8;font-size:13px;line-height:1.6}
+.prose pre code{background:none;border:0;padding:0;color:#e4dfd8;font-size:13px;line-height:1.6;overflow-wrap:normal;white-space:pre}
 .prose table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px}
 .prose th{background:var(--panel-2);color:#fff;text-align:left}
 .prose th,.prose td{border:1px solid var(--line);padding:9px 12px}

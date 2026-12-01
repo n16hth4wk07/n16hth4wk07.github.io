@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title : nighthawk - My OSCP Journey 1st & 2nd Attempt
 ---
 
