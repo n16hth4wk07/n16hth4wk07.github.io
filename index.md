@@ -26,7 +26,7 @@ Yo 👋, Welcome To My Cyber Security Blog I'm nighthawk, I Post Different Hacki
 
 
 * * *
-### **Hack Smarter Christmas:~#**
+### **Hack Smarter Christmas 2026:~#**
 * * *
 
 - [[Dec 01 2026]] [HackSmarter -- MartiniAD](https://n16hth4wk07.github.io/posts/vulnhub/MartiniAD.html) `Easy Active Directory Machine`
