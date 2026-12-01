@@ -29,7 +29,7 @@ Yo 👋, Welcome To My Cyber Security Blog I'm nighthawk, I Post Different Hacki
 ### **Box Pwning Grounds:~#**
 * * *
 
--
+- [[Dec 01 2026]] [HackSmarter -- MartiniAD] `Easy Active Directory Machine`
 
 * * *
 ### **TryHackMe Writeups:~#**
