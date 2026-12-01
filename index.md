@@ -26,10 +26,10 @@ Yo 👋, Welcome To My Cyber Security Blog I'm nighthawk, I Post Different Hacki
 
 
 * * *
-### **Box Pwning Grounds:~#**
+### **Hack Smarter Christmas:~#**
 * * *
 
-- [[Dec 01 2026]] [HackSmarter -- MartiniAD] `Easy Active Directory Machine`
+- [[Dec 01 2026]] [HackSmarter -- MartiniAD](https://n16hth4wk07.github.io/posts/vulnhub/MartiniAD.html) `Easy Active Directory Machine`
 
 * * *
 ### **TryHackMe Writeups:~#**
