@@ -154,6 +154,62 @@
     }
   }
 
+  /* ---------------- image zoom ---------------- */
+  /* Terminal screenshots are 1400-2600px wide; scaled into a phone column the text is
+     unreadable. Defer loading, then let a tap open the image at natural size with scroll. */
+  var prose = document.querySelector('.prose');
+  var zoom = null;
+
+  function closeZoom() {
+    if (!zoom) return;
+    zoom.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    if (zoom.querySelector('img')) zoom.querySelector('img').src = '';
+  }
+
+  function openZoom(img) {
+    if (!zoom) {
+      zoom = document.createElement('div');
+      zoom.className = 'img-zoom';
+      zoom.setAttribute('role', 'dialog');
+      zoom.setAttribute('aria-modal', 'true');
+      zoom.setAttribute('aria-label', 'Full size image');
+      zoom.innerHTML = '<img alt=""><p class="img-zoom-hint">tap anywhere or press esc to close</p>';
+      document.body.appendChild(zoom);
+      zoom.addEventListener('click', closeZoom);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeZoom();
+      });
+    }
+    var big = zoom.querySelector('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt || '';
+    zoom.classList.add('open');
+    zoom.scrollTop = 0;
+    zoom.scrollLeft = 0;
+    document.body.classList.add('no-scroll');
+  }
+
+  if (prose) {
+    var pimgs = prose.querySelectorAll('img');
+    Array.prototype.forEach.call(pimgs, function (img) {
+      if (!img.getAttribute('loading')) {
+        img.loading = 'lazy';
+        img.decoding = 'async';
+      }
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Open image full size');
+      img.addEventListener('click', function () { openZoom(img); });
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openZoom(img);
+        }
+      });
+    });
+  }
+
   /* ---------------- back to top (no smooth if reduced motion) ---------------- */
   var toTop = document.getElementById('toTop');
   if (toTop) {

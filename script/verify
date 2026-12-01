@@ -48,6 +48,12 @@ def main():
             check("charcoal palette", "--bg:#1d1c25" in root),
             check("no legacy black", "#08080a" not in css),
             check("elevated cards", "linear-gradient(180deg,var(--panel-2),var(--panel))" in flat),
+            # width/height attributes on markdown images squash them once max-width kicks in;
+            # height:auto is what keeps terminal screenshots in proportion.
+            check("images keep aspect ratio", "img{max-width:100%;height:auto" in flat),
+            check("image zoom wired",
+                  ".img-zoom{position:fixed" in flat and "openZoom" in
+                  (ROOT / "assets/js/itachi.js").read_text()),
             check("no third-party fonts",
                   not any(re.search(r"fonts\.(googleapis|gstatic)", p.read_text()) for p in pages)),
             check("homepage cards", (site / "index.html").read_text().count('class="card"') == 61),

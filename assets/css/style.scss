@@ -57,7 +57,7 @@ a{color:var(--red-bright);text-decoration:none;transition:color .18s ease,opacit
 a:hover{color:#fff}
 :focus-visible{outline:2px solid var(--red-bright);outline-offset:3px;border-radius:4px}
 ::selection{background:var(--red);color:var(--bg)}
-img{max-width:100%}
+img{max-width:100%;height:auto}
 
 /* scrollbar */
 *::-webkit-scrollbar{width:10px;height:10px}
@@ -301,7 +301,28 @@ img{max-width:100%}
 .prose ul,.prose ol{margin:0 0 16px;padding-left:22px}
 .prose li{margin:0 0 7px}
 .prose li::marker{color:var(--red)}
-.prose img{border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);margin:18px 0;display:block}
+.prose img{
+  border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow);
+  margin:18px 0;display:block;width:auto;height:auto;max-width:100%;cursor:zoom-in;
+}
+.prose img:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px}
+
+/* full-size image viewer — terminal screenshots are unreadable when scaled to a phone */
+.img-zoom{
+  position:fixed;inset:0;z-index:9999;display:none;overflow:auto;
+  background:rgba(8,8,10,.97);padding:16px;-webkit-overflow-scrolling:touch;
+}
+.img-zoom.open{display:block}
+.img-zoom img{
+  display:block;margin:0 auto;width:auto;height:auto;max-width:none;
+  border-radius:6px;border:1px solid var(--line-hot);box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.img-zoom-hint{
+  position:fixed;left:0;right:0;bottom:10px;margin:0;text-align:center;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-dim);pointer-events:none;
+}
+body.no-scroll{overflow:hidden}
 .prose hr{border:0;height:1px;margin:34px 0;background:linear-gradient(90deg,transparent,var(--line-hot),transparent)}
 .prose blockquote{
   margin:20px 0;padding:14px 20px;border-left:3px solid var(--red);
@@ -370,6 +391,8 @@ img{max-width:100%}
   .hero{padding:44px 0 26px}
   .hero-stats{gap:18px}
   .wrap{padding:0 18px}
+  /* screenshots get the full screen width on phones — every pixel counts for terminal text */
+  .prose img{margin-left:-18px;margin-right:-18px;max-width:calc(100% + 36px);border-radius:10px}
   .result-count{order:2;width:100%}
 }
 @media (prefers-reduced-motion:reduce){
