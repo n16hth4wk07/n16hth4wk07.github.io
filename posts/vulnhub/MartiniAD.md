@@ -38,7 +38,8 @@ First enumeration with nmap
 
 we can enumerate shares without creds,
 
-![[Pasted image 20261201175705.png]]
+<img width="832" height="287" alt="image" src="https://github.com/user-attachments/assets/f88569c3-895a-4662-8ae2-b4e437c4e72e" />
+
 
 we got a notes.txt on the share 
 
