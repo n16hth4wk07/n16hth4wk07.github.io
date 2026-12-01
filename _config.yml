@@ -38,6 +38,7 @@ exclude:
   - README.md
   - ignore.md
   - assets/css/ignore.scss
+  - script
   - _config_preview.yml
   - Gemfile
   - Gemfile.lock

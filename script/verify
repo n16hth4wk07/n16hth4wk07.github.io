@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Build the site and assert the theme's load-bearing invariants.
+
+Usage: script/verify        (exit 0 = good, 1 = broken)
+
+Covers what silently rots in a Jekyll theme: the build, self-hosted fonts,
+palette tokens, content preservation, and internal link integrity.
+No third-party deps; uses whatever `jekyll` is on PATH.
+"""
+import os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GEM_BIN = Path.home() / ".local/share/gem/ruby/3.3.0/bin"
+FAMILIES = {"Space Grotesk", "Inter", "JetBrains Mono"}
+
+
+def check(name, ok, detail=""):
+    print(("PASS  " if ok else "FAIL  ") + name + (f"   [{detail}]" if detail and not ok else ""))
+    return bool(ok)
+
+
+def build(dest):
+    env = dict(os.environ, PATH=f"{GEM_BIN}:{os.environ['PATH']}")
+    return subprocess.run(["jekyll", "build", "-q", "-d", str(dest)],
+                          cwd=ROOT, capture_output=True, text=True, env=env, timeout=600)
+
+
+def main():
+    site = Path(tempfile.mkdtemp(prefix="hermes-verify-site-"))
+    try:
+        b = build(site)
+        if not check("build clean", b.returncode == 0, (b.stderr or "")[-200:]):
+            return 1
+
+        css = (site / "assets/css/style.css").read_text()
+        flat = re.sub(r"\s+", "", css)                      # Sass emits ":root {" / "prop: value"
+        root = flat[flat.index(":root"):flat.index("}", flat.index(":root"))]
+        faces = re.findall(r'@font-face\s*\{[^}]*?font-family:\s*["\']([^"\']+)["\'][^}]*?'
+                           r'url\(\s*["\']([^"\']+)["\']', css)
+        pages = list(site.rglob("*.html"))
+
+        checks = [
+            check("self-hosted faces", len(faces) == 7, len(faces)),
+            check("font families", {f for f, _ in faces} == FAMILIES, {f for f, _ in faces}),
+            check("face files exist", all((site / u.lstrip("/")).exists() for _, u in faces)),
+            check("display face wired", "font-family:var(--display)" in flat),
+            check("charcoal palette", "--bg:#1d1c25" in root),
+            check("no legacy black", "#08080a" not in css),
+            check("elevated cards", "linear-gradient(180deg,var(--panel-2),var(--panel))" in flat),
+            check("no third-party fonts",
+                  not any(re.search(r"fonts\.(googleapis|gstatic)", p.read_text()) for p in pages)),
+            check("homepage cards", (site / "index.html").read_text().count('class="card"') == 61),
+            check("posts rendered",
+                  all((site / p.relative_to(ROOT).with_suffix(".html")).exists()
+                      for p in (ROOT / "posts").rglob("*.md") if p.name != "index.md")),
+        ]
+
+        broken = []
+        for page in pages:
+            html = re.sub(r"<pre.*?</pre>", "", page.read_text(), flags=re.S)   # skip escaped dumps
+            for ref in set(re.findall(r'(?:href|src)="(/[^"#?]+)"', html)):
+                t = site / ref.lstrip("/")
+                if not (t.exists() or (t / "index.html").exists() or t.with_suffix(".html").exists()):
+                    broken.append(ref)
+        checks.append(check("internal refs resolve", not broken, broken[:3]))
+
+        print(f"\n{sum(checks)}/{len(checks)} checks passed")
+        return 0 if all(checks) else 1
+    finally:
+        shutil.rmtree(site, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
