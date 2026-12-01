@@ -1,25 +1,30 @@
 ---
-layout: default
-title: VulnHub - To provide materials that allows anyone to gain practical ‘hands-on’ experience in digital security, computer software & network administration.
+layout: listing
+title: VulnHub
+description: Hands-on practical experience in digital security, software and network administration.
 ---
 
-<h2 class="mume-header" id="mainindexhtml-nbspnbsp-contactcontacthtml"><a 
-href="./index.html">Main</a>&#xA0;&#xA0;&#xA0;<a 
-href="/posts/Hackmyvm/index.html">Hackmyvm</a>&#xA0;&#xA0;&#xA0;<a
-href="/posts/vulnhub/index.html">VulnHub</a>&#xA0;&#xA0;&#xA0;<a 
-href="/posts/PTD/index.html">PwnTillDawn</a>&#xA0;&#xA0;&#xA0;<a 
-href="/posts/echoCTF/index.html">echoCTF</a></h2>
-<hr>
+<figure class="banner"><img src="https://user-images.githubusercontent.com/87468669/220007715-2390f304-fe7c-4bae-827f-9a7fe20a0f7d.png" alt="VulnHub" loading="lazy"></figure>
 
-![image](https://user-images.githubusercontent.com/87468669/220007715-2390f304-fe7c-4bae-827f-9a7fe20a0f7d.png)
-
-* * *
-<h4 class="mume-header" id="vulnhub">VulnHub:</h4>
-_To provide materials that allows anyone to gain practical 'hands-on' experience in digital security, computer software & network administration._
-<hr>
-<hr>
-
-- [[Feb 20 2023]] [symfonos4](https://n16hth4wk07.github.io/posts/vulnhub/symfono4.html) `LFI,` `python jsonpick deserialization` RCE
-- [[Apr 03 2023]] [Painvm](https://n16hth4wk07.github.io/posts/vulnhub/pain.html) `chained vuln LFI & file upload,` `sudoedit`
-
-
+<section class="wgroup">
+  <header class="wgroup-head">
+    <h2>VulnHub writeups</h2>
+    <span class="count">2</span>
+  </header>
+  <ul class="cards">
+    <li class="card" data-tags="lfi python jsonpick deserialization" data-title="symfonos4">
+      <a href="https://n16hth4wk07.github.io/posts/vulnhub/symfono4.html">
+        <span class="cdate">Feb 20 2023</span>
+        <span class="ctitle">symfonos4</span>
+        <span class="ctags"><span class="tag">LFI</span><span class="tag">python jsonpick deserialization</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="chained vuln lfi &amp; file upload sudoedit" data-title="painvm">
+      <a href="https://n16hth4wk07.github.io/posts/vulnhub/pain.html">
+        <span class="cdate">Apr 03 2023</span>
+        <span class="ctitle">Painvm</span>
+        <span class="ctags"><span class="tag">chained vuln LFI &amp; file upload</span><span class="tag">sudoedit</span></span>
+      </a>
+    </li>
+  </ul>
+</section>

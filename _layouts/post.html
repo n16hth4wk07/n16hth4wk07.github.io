@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<article class="post">
+  <div class="wrap post-wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">~/</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ page.path | split: '/' | slice: 1 | join: '' | replace: '.md', '' | default: 'writeup' }}</span>
+    </nav>
+
+    <header class="post-head">
+      {% assign fb_title = page.name | remove: '.md' | replace: '-', ' ' | replace: '_', ' ' %}
+      {% assign sec = page.path | split: '/' | slice: 1 | join: '' %}
+      <h1>{{ page.title | default: fb_title }}</h1>
+      <p class="post-meta">
+        {% if page.date %}<span class="mono">{{ page.date | date: '%b %d, %Y' }}</span><span class="meta-sep" aria-hidden="true">·</span>{% endif %}
+        {% if sec %}<span class="chip mono">{{ sec }}</span><span class="meta-sep" aria-hidden="true">·</span>{% endif %}
+        <span id="readTime">—</span>
+      </p>
+    </header>
+
+    <div class="post-grid">
+      <aside class="toc" id="toc" aria-label="On this page" hidden>
+        <p class="toc-title mono">On this page</p>
+        <ul id="tocList"></ul>
+      </aside>
+      <div class="prose" id="prose">
+        {{ content }}
+      </div>
+    </div>
+
+    <footer class="post-foot">
+      <a class="btn btn-ghost" href="{{ '/' | relative_url }}">← all writeups</a>
+      <a class="btn btn-ghost" href="#top" id="toTop">top ↑</a>
+    </footer>
+  </div>
+</article>

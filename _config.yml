@@ -1,11 +1,43 @@
-theme: jekyll-theme-hacker
 title: root💀n16hth4wk-sec:~#
-description: Recon → Enumerate → Exploit → Repeat!. 💀
+url: https://n16hth4wk07.github.io
+baseurl: ""
+description: Recon → Enumerate → Exploit → Repeat. Offensive security notes, writeups and red team field notes.
+author: nighthawk
+author_full: Adebayo Segun
+role: Offensive Security / Red Team Operations
+certs: OSCP · LPT · CPENT
+github: n16hth4wk07
+twitter: n16h7hawk
+avatar: /assets/img/itachi.png
 show_downloads: false
 show_repo: false
 
-gems:
-- jekyll-sitemap
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
 
-whitelist:
-- jekyll-sitemap
+plugins:
+  - jekyll-sitemap
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+
+defaults:
+  - scope:
+      path: "posts"
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - ignore.md
+  - assets/css/ignore.scss
+  - _config_preview.yml
+  - Gemfile
+  - Gemfile.lock

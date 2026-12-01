@@ -1,23 +1,42 @@
 ---
-layout: default
-title: Articles On CVE, Cheat Sheets.
+layout: listing
+title: Articles
+description: CVE analysis, cheat sheets and field notes.
 ---
 
-<h2 class="mume-header" id="mainindexhtml-nbspnbsp-contactcontacthtml"><a 
-href="./index.html">Main</a>&#xA0;&#xA0;&#xA0;<a 
-href="/posts/Hackmyvm/index.html">Hackmyvm</a>&#xA0;&#xA0;&#xA0;<a
-href="/posts/vulnhub/index.html">VulnHub</a>&#xA0;&#xA0;&#xA0;<a 
-href="/posts/PTD/index.html">PwnTillDawn</a>&#xA0;&#xA0;&#xA0;<a 
-href="/posts/echoCTF/index.html">echoCTF</a>&#xA0;&#xA0;&#xA0;<a
-href="/posts/Article/index.html">Article</a></h2>
-<hr>
-
-<h4 class="mume-header" id="articles">Articles:</h4>
-_CVE, Cheat Sheets created and compile by me or from a source and editted with a stew._ 👓
-<hr>
-<hr>
-
-- [[Jan 17 2024]] [Glassfish](https://n16hth4wk07.github.io/posts/Article/glassfish.html) `RCE` - `Glassfish Authenticated RCE` 
-- [[Aug 09 2026]] [PrintNightmare](https://n16hth4wk07.github.io/posts/Article/printnightmare.html) `(CVE-2021-1675 / CVE-2021-34527)` - `Privilege Escalation`
-- [[Aug 13 2026]] [Windows SMB NTLM Reflection](https://n16hth4wk07.github.io/posts/Article/CVE-2025-33073.html) `CVE-2025-33073`
-- [[Aug 19 2026]] [Exploiting ADCS](https://n16hth4wk07.github.io/posts/Article/adcsexploit.html) `ESC8` - `Privilege Escalation`
+<section class="wgroup">
+  <header class="wgroup-head">
+    <h2>Articles writeups</h2>
+    <span class="count">4</span>
+  </header>
+  <ul class="cards">
+    <li class="card" data-tags="rce glassfish authenticated rce" data-title="glassfish">
+      <a href="https://n16hth4wk07.github.io/posts/Article/glassfish.html">
+        <span class="cdate">Jan 17 2024</span>
+        <span class="ctitle">Glassfish</span>
+        <span class="ctags"><span class="tag">RCE</span><span class="tag">Glassfish Authenticated RCE</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="(cve-2021-1675 / cve-2021-34527) privilege escalation" data-title="printnightmare">
+      <a href="https://n16hth4wk07.github.io/posts/Article/printnightmare.html">
+        <span class="cdate">Aug 09 2026</span>
+        <span class="ctitle">PrintNightmare</span>
+        <span class="ctags"><span class="tag">(CVE-2021-1675 / CVE-2021-34527)</span><span class="tag">Privilege Escalation</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="cve-2025-33073" data-title="windows smb ntlm reflection">
+      <a href="https://n16hth4wk07.github.io/posts/Article/CVE-2025-33073.html">
+        <span class="cdate">Aug 13 2026</span>
+        <span class="ctitle">Windows SMB NTLM Reflection</span>
+        <span class="ctags"><span class="tag">CVE-2025-33073</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="esc8 privilege escalation" data-title="exploiting adcs">
+      <a href="https://n16hth4wk07.github.io/posts/Article/adcsexploit.html">
+        <span class="cdate">Aug 19 2026</span>
+        <span class="ctitle">Exploiting ADCS</span>
+        <span class="ctags"><span class="tag">ESC8</span><span class="tag">Privilege Escalation</span></span>
+      </a>
+    </li>
+  </ul>
+</section>

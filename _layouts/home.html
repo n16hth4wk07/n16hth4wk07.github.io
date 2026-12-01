@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> red team field notes · <span class="mono">est. 2022</span></p>
+      <h1 class="hero-title">nighthawk<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="hero-sub"><span class="mono prompt">root@n16hth4wk-sec:~#</span> {{ site.role }}</p>
+      <p class="hero-bio">{{ site.author_full }} — I break things on purpose: Active Directory, web apps, infra. Notes, writeups and the occasional rabbit hole, documented as I go.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#hack-smarter-christmas-2026">Latest writeup</a>
+        <a class="btn" href="#tryhackme-writeups">Browse all</a>
+        <a class="btn btn-ghost" href="https://github.com/{{ site.github }}" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <ul class="hero-stats">
+        <li><b>61</b><span>writeups</span></li>
+        <li><b>6</b><span>platforms</span></li>
+        <li><b>{{ site.certs }}</b><span>certs</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="kanji">鼬</span>
+      <svg class="akatsuki" viewBox="0 0 140 90">
+        <path d="M26 62c-11 0-19-8-19-17s8-17 19-17c1-12 12-21 24-21 8 0 15 4 19 10 4-4 9-6 15-6 11 0 20 8 21 19 10 2 18 9 18 18 0 11-9 18-20 18H26z"
+              fill="#c8102e" stroke="#f6f4f0" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <div class="orbit">
+        <svg class="sharingan" viewBox="0 0 200 200">
+          <circle class="s-ring" cx="100" cy="100" r="92"/>
+          <circle class="s-iris" cx="100" cy="100" r="58"/>
+          <g class="s-tomoe">
+            <g transform="rotate(0 100 100)"><circle cx="100" cy="52" r="12"/><path d="M100 52c-2 12-12 16-20 22 8 2 16-2 20-10z"/></g>
+            <g transform="rotate(120 100 100)"><circle cx="100" cy="52" r="12"/><path d="M100 52c-2 12-12 16-20 22 8 2 16-2 20-10z"/></g>
+            <g transform="rotate(240 100 100)"><circle cx="100" cy="52" r="12"/><path d="M100 52c-2 12-12 16-20 22 8 2 16-2 20-10z"/></g>
+          </g>
+          <circle class="s-pupil" cx="100" cy="100" r="17"/>
+        </svg>
+        <img class="avatar" src="{{ site.avatar }}" alt="{{ site.author }}" width="150" height="150" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toolbar" id="toolbar">
+  <div class="wrap toolbar-inner">
+    <label class="search" for="wsearch">
+      <span class="mono">grep</span>
+      <input id="wsearch" type="search" placeholder="filter writeups — try 'active directory', 'redis', 'tomcat'…" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </label>
+    <span class="result-count" id="resultCount" aria-live="polite"></span>
+  </div>
+</div>
+
+<div class="wrap content-wrap">
+  {{ content }}
+  <p class="empty-state" id="emptyState" hidden>No writeups match that filter. <button class="linkish" id="clearFilter">clear</button></p>
+</div>
