@@ -11,7 +11,7 @@
 <meta property="og:description" content="{{ page.description | default: site.description }}">
 <meta property="og:image" content="{{ site.avatar }}">
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230a0a0c' stroke='%23d7263d' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23d7263d'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%230a0a0c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231d1c25' stroke='%23e0344d' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23d3122f'/%3E%3Cg fill='%2308080a'%3E%3Ccircle cx='16' cy='8.5' r='3'/%3E%3Ccircle cx='9.5' cy='20' r='3'/%3E%3Ccircle cx='22.5' cy='20' r='3'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%2308080a'/%3E%3C/svg%3E">
 </head>
 <body class="layout-{{ page.layout | default: 'default' }}">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -21,7 +21,33 @@
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="{{ '/' | relative_url }}">
-      <svg class="brand-crest" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 6 4 7 4 12s5 10 8 10 8-5 8-10-5-6-8-10z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 6c-2 2.6-5 3.4-5 6.6S10 18 12 18s5-2.2 5-5.4S14 8.6 12 6z" fill="currentColor" opacity=".28"/></svg>
+      <svg class="brand-eye" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="irisBrand" cx="44%" cy="34%" r="70%">
+            <stop offset="0%" stop-color="#ff7183"/>
+            <stop offset="40%" stop-color="#d3122f"/>
+            <stop offset="100%" stop-color="#4d060d"/>
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46.5" fill="none" stroke="#4a0f1a" stroke-width="3"/>
+        <circle cx="50" cy="50" r="42" fill="url(#irisBrand)"/>
+        <g transform="translate(50 50)">
+          <g class="tomoe">
+          <g transform="rotate(0)">
+            <path d="M0,-19.6 C 9.6,-19.2 15.4,-12.4 13.6,-4.2 C 10.8,-10.6 5.6,-14.8 0,-15.2 Z" fill="#08080a"/>
+            <circle cx="0" cy="-26" r="7" fill="#08080a"/>
+          </g>          <g transform="rotate(120)">
+            <path d="M0,-19.6 C 9.6,-19.2 15.4,-12.4 13.6,-4.2 C 10.8,-10.6 5.6,-14.8 0,-15.2 Z" fill="#08080a"/>
+            <circle cx="0" cy="-26" r="7" fill="#08080a"/>
+          </g>          <g transform="rotate(240)">
+            <path d="M0,-19.6 C 9.6,-19.2 15.4,-12.4 13.6,-4.2 C 10.8,-10.6 5.6,-14.8 0,-15.2 Z" fill="#08080a"/>
+            <circle cx="0" cy="-26" r="7" fill="#08080a"/>
+          </g>
+          </g>
+        </g>
+        <circle cx="50" cy="50" r="8.4" fill="#08080a"/>
+        <circle cx="50" cy="50" r="8.4" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+      </svg>
       <span class="brand-txt">root<span class="blink">▌</span></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">☰</button>

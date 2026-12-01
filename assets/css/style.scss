@@ -86,7 +86,15 @@ img{max-width:100%}
 .head-inner{display:flex;align-items:center;gap:18px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-family:var(--mono);font-weight:600;letter-spacing:.02em}
 .brand:hover{color:#fff}
-.brand-crest{width:24px;height:24px;color:var(--red);filter:drop-shadow(0 0 6px rgba(215,38,61,.7))}
+.brand-eye{
+  width:27px;height:27px;flex:0 0 auto;border-radius:50%;
+  filter:drop-shadow(0 0 7px rgba(224,52,77,.5));
+  transition:filter .3s ease,transform .3s ease;
+}
+.brand-eye .tomoe{transform-origin:0 0;animation:eye-spin 26s linear infinite}
+.brand:hover .brand-eye{filter:drop-shadow(0 0 15px rgba(255,77,104,.9));transform:scale(1.06)}
+.brand:hover .brand-eye .tomoe{animation-duration:2s}
+@keyframes eye-spin{to{transform:rotate(360deg)}}
 .brand-txt{font-size:15px}
 .blink{color:var(--red);animation:blink 1.15s steps(2,start) infinite}
 @keyframes blink{50%{opacity:0}}
