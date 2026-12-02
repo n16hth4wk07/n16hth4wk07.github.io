@@ -6,22 +6,26 @@
 ```
 faraday:hacksmarter123
 ```
-<br></br>
+<br>
 
 
 - enumerating smb server
 
-![[Pasted image 20261202092133.png]]
+<img width="1568" height="203" alt="image" src="https://github.com/user-attachments/assets/c5c6154c-792b-4023-a0ee-85177bec8623" />
+
 since we have credentials already so we can enumerate shares 
 
->kerberoasting 
+- kerberoasting 
 
-![[Pasted image 20261202092612.png]]
+<img width="2559" height="433" alt="image" src="https://github.com/user-attachments/assets/bdb8f48f-293e-42a7-9a09-b9f33121de08" />
 
->cracking the hash with hashcat 
+first attack we try out is kerberoasting, cause we already have creds. we got a tgs hash of user `alt.svc`
 
-![[Pasted image 20261202092723.png]]
-we cracked the tgs 
+- cracking the hash with hashcat 
+
+<img width="2554" height="1174" alt="image" src="https://github.com/user-attachments/assets/e16ae87b-77e5-4231-aa5a-eccf5ef5ad28" />
+
+we cracked the tgs hash for user `alt.svc`
 
 ```
 babygirl1
