@@ -3,6 +3,7 @@
 <img width="1333" height="590" alt="image" src="https://github.com/user-attachments/assets/4630bcd0-a678-4713-850a-613a9afcd93e" />
 
 <br>
+
 ```
 faraday:hacksmarter123
 ```
@@ -171,16 +172,21 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 [*] Trying to retrieve NT hash for 'the_emperor'
 [*] Got hash for 'the_emperor@hacksmarter.local': aad3b435b51404eeaad3b435b51404ee:d87640b0d83dc7f90f5f30bd6789b133
 ```
-we got the hash 
+we got the ntlm hash for admin user `the_emperor`
+<br>
 
-![[Pasted image 20261202102951.png]]
-we are administrator
+<img width="1547" height="84" alt="image" src="https://github.com/user-attachments/assets/8033f504-4c54-460c-a170-bf0e17da4173" />
 
-![[Pasted image 20261202103116.png]]
+Authenticating using nxc with the cred, we are administrator!!!.
+<br>
+<img width="1115" height="734" alt="image" src="https://github.com/user-attachments/assets/1367f1aa-a68c-4b18-b4ef-eea3e8523bd2" />
+
 we got the root flag
+<br><br>
 
-![[Pasted image 20261202103149.png]]
+<img width="1487" height="664" alt="image" src="https://github.com/user-attachments/assets/abd16777-b211-448c-a4f0-05de7d96f571" />
 
+We are through 😉 easy peasy.
 
 
 
