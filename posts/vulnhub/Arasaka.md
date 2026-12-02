@@ -14,13 +14,13 @@ faraday:hacksmarter123
 <img width="1568" height="203" alt="image" src="https://github.com/user-attachments/assets/c5c6154c-792b-4023-a0ee-85177bec8623" />
 
 since we have credentials already so we can enumerate shares 
-
+<br>
 - kerberoasting 
 
 <img width="2559" height="433" alt="image" src="https://github.com/user-attachments/assets/bdb8f48f-293e-42a7-9a09-b9f33121de08" />
 
 first attack we try out is kerberoasting, cause we already have creds. we got a tgs hash of user `alt.svc`
-
+<br>
 - cracking the hash with hashcat 
 
 <img width="2554" height="1174" alt="image" src="https://github.com/user-attachments/assets/e16ae87b-77e5-4231-aa5a-eccf5ef5ad28" />
@@ -30,7 +30,7 @@ we cracked the tgs hash for user `alt.svc`
 ```
 alt.svc:babygirl1
 ```
-
+<br>
 - Domain data collection and analysis with bloodhound 
 
 ```shell
@@ -60,7 +60,7 @@ INFO: Compressing output into 20261202093120_bloodhound.zip
 <img width="1738" height="941" alt="image" src="https://github.com/user-attachments/assets/f9450d76-0f10-4f0b-873b-9bdabd13a2c1" />
 
 When analyzing with bloodhound searching for ACLs, we can see user `alt.svc` has GenericAll acl abuse right on user `yorinobu`
-
+<br>
 - Abusing GenericWrite ACL 
 
 ```shell
@@ -75,13 +75,13 @@ SMB         10.0.23.89      445    DC01             [+] hacksmarter.local\Yorino
 ```
 first we change the password for user `Yorinobu` and we authenticate successfully.
 
-
+<br>
 - Further Analysis
 
 <img width="1442" height="539" alt="image" src="https://github.com/user-attachments/assets/934183eb-7de3-4f89-bb1e-cf6a764c95df" />
 
 we can see `yorinobu` has genericwrite acl abuse on `soulkiller.svc`.
-
+<br>
 - Abusing GenericWrite 
 
 ```
