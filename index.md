@@ -26,6 +26,13 @@ title: Home
         <span class="ctags"><span class="tag">Easy Active Directory Machine</span></span>
       </a>
     </li>
+     <li class="card" data-tags="easy active directory machine" data-title="hacksmarter -- arasaka">
+      <a href="https://n16hth4wk07.github.io/posts/vulnhub/Arasaka.html">
+        <span class="cdate">Dec 02 2026</span>
+        <span class="ctitle">HackSmarter -- Arasaka</span>
+        <span class="ctags"><span class="tag">Easy Active Directory Machine,ACL Abuse,ADCS</span></span>
+      </a>
+    </li>
   </ul>
 </section>
 
