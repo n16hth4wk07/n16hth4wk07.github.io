@@ -16,7 +16,7 @@ title: Home
 <section class="wgroup" id="hack-smarter-christmas-2026">
   <header class="wgroup-head">
     <h2>Hack Smarter Christmas 2026</h2>
-    <span class="count">1</span>
+    <span class="count">2</span>
   </header>
   <ul class="cards">
     <li class="card" data-tags="easy active directory machine" data-title="hacksmarter -- martiniad">
