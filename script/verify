@@ -56,7 +56,7 @@ def main():
                   (ROOT / "assets/js/itachi.js").read_text()),
             check("no third-party fonts",
                   not any(re.search(r"fonts\.(googleapis|gstatic)", p.read_text()) for p in pages)),
-            check("homepage cards", (site / "index.html").read_text().count('class="card"') == 62),
+            check("homepage cards", (site / "index.html").read_text().count('class="card"') == 63),
             check("posts rendered",
                   all((site / p.relative_to(ROOT).with_suffix(".html")).exists()
                       for p in (ROOT / "posts").rglob("*.md") if p.name != "index.md")),

@@ -7,7 +7,7 @@ description: HackSmarter Active Directory and Windows machine writeups — assum
 <section class="wgroup">
   <header class="wgroup-head">
     <h2>HackSmarter writeups</h2>
-    <span class="count">2</span>
+    <span class="count">3</span>
   </header>
   <ul class="cards">
     <li class="card" data-tags="active directory assume breach adcs esc1 forcechangepassword smb" data-title="hacksmarter -- welcome">
@@ -15,6 +15,13 @@ description: HackSmarter Active Directory and Windows machine writeups — assum
         <span class="cdate">Dec 07 2026</span>
         <span class="ctitle">HackSmarter -- Welcome</span>
         <span class="ctags"><span class="tag">Assume Breach</span><span class="tag">ACL abuse</span><span class="tag">ADCS ESC1</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="easy active directory machine acl abuse adcs" data-title="hacksmarter -- arasaka">
+      <a href="/posts/vulnhub/Arasaka.html">
+        <span class="cdate">Dec 02 2026</span>
+        <span class="ctitle">HackSmarter -- Arasaka</span>
+        <span class="ctags"><span class="tag">Easy Active Directory Machine</span><span class="tag">ACL Abuse</span><span class="tag">ADCS</span></span>
       </a>
     </li>
     <li class="card" data-tags="easy active directory machine" data-title="hacksmarter -- martiniad">

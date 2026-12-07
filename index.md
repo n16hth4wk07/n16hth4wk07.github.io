@@ -10,14 +10,14 @@ title: Home
   <a class="qbtn" href="/posts/vulnhub/"><span>VulnHub</span><b>4</b></a>
   <a class="qbtn" href="/posts/PTD/"><span>PwnTillDawn</span><b>17</b></a>
   <a class="qbtn" href="/posts/SecDojo/"><span>SecDojo</span><b>11</b></a>
-  <a class="qbtn" href="/posts/HackSmarter/"><span>HackSmarter</span><b>2</b></a>
+  <a class="qbtn" href="/posts/HackSmarter/"><span>HackSmarter</span><b>3</b></a>
   <a class="qbtn" href="/posts/Article/"><span>Articles</span><b>10</b></a>
 </div>
 
 <section class="wgroup" id="hack-smarter-christmas-2026">
   <header class="wgroup-head">
     <h2>Hack Smarter Christmas 2026</h2>
-    <span class="count">2</span>
+    <span class="count">3</span>
   </header>
   <ul class="cards">
     <li class="card" data-tags="active directory assume breach adcs esc1" data-title="hacksmarter -- welcome">
@@ -27,18 +27,18 @@ title: Home
         <span class="ctags"><span class="tag">Assume Breach</span><span class="tag">ADCS ESC1</span></span>
       </a>
     </li>
+    <li class="card" data-tags="easy active directory machine acl abuse adcs" data-title="hacksmarter -- arasaka">
+      <a href="https://n16hth4wk07.github.io/posts/vulnhub/Arasaka.html">
+        <span class="cdate">Dec 02 2026</span>
+        <span class="ctitle">HackSmarter -- Arasaka</span>
+        <span class="ctags"><span class="tag">Easy Active Directory Machine</span><span class="tag">ACL Abuse</span><span class="tag">ADCS</span></span>
+      </a>
+    </li>
     <li class="card" data-tags="easy active directory machine" data-title="hacksmarter -- martiniad">
       <a href="https://n16hth4wk07.github.io/posts/vulnhub/MartiniAD.html">
         <span class="cdate">Dec 01 2026</span>
         <span class="ctitle">HackSmarter -- MartiniAD</span>
         <span class="ctags"><span class="tag">Easy Active Directory Machine</span></span>
-      </a>
-    </li>
-     <li class="card" data-tags="easy active directory machine" data-title="hacksmarter -- arasaka">
-      <a href="https://n16hth4wk07.github.io/posts/vulnhub/Arasaka.html">
-        <span class="cdate">Dec 02 2026</span>
-        <span class="ctitle">HackSmarter -- Arasaka</span>
-        <span class="ctags"><span class="tag">Easy Active Directory Machine,ACL Abuse,ADCS</span></span>
       </a>
     </li>
   </ul>
