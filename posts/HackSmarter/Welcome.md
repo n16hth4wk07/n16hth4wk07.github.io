@@ -347,6 +347,8 @@ Domain Admin on the DC. `root.txt` off the Administrator desktop, in a WinRM ses
 
 ![](/assets/img/hacksmarter/welcome/14.webp)
 
+we got every flags
+
 
 <!--
 ## Takeaways
