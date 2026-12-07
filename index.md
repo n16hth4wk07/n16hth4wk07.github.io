@@ -10,6 +10,7 @@ title: Home
   <a class="qbtn" href="/posts/vulnhub/"><span>VulnHub</span><b>4</b></a>
   <a class="qbtn" href="/posts/PTD/"><span>PwnTillDawn</span><b>17</b></a>
   <a class="qbtn" href="/posts/SecDojo/"><span>SecDojo</span><b>11</b></a>
+  <a class="qbtn" href="/posts/HackSmarter/"><span>HackSmarter</span><b>2</b></a>
   <a class="qbtn" href="/posts/Article/"><span>Articles</span><b>10</b></a>
 </div>
 
@@ -19,6 +20,13 @@ title: Home
     <span class="count">2</span>
   </header>
   <ul class="cards">
+    <li class="card" data-tags="active directory assume breach adcs esc1" data-title="hacksmarter -- welcome">
+      <a href="https://n16hth4wk07.github.io/posts/HackSmarter/Welcome.html">
+        <span class="cdate">Dec 07 2026</span>
+        <span class="ctitle">HackSmarter -- Welcome</span>
+        <span class="ctags"><span class="tag">Assume Breach</span><span class="tag">ADCS ESC1</span></span>
+      </a>
+    </li>
     <li class="card" data-tags="easy active directory machine" data-title="hacksmarter -- martiniad">
       <a href="https://n16hth4wk07.github.io/posts/vulnhub/MartiniAD.html">
         <span class="cdate">Dec 01 2026</span>
