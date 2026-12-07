@@ -23,8 +23,8 @@ The chain, end to end:
 ```text
 e.hills ──READ──▶ "Human Resources" share ──▶ protected PDF ──▶ Welcome2025!@
       └─▶ a.harris ─MemberOf─▶ HR ─GenericAll─▶ i.park
-              └─MemberOf─▶ HelpDesk ─ForceChangePassword─▶ svc_ca
-                      └─▶ ADCS ESC1 (Welcome-Template) ──▶ Administrator
+                                                  └─MemberOf─▶ HelpDesk ─ForceChangePassword─▶ svc_ca
+                                                                                                └─▶ ADCS ESC1 (Welcome-Template) ──▶ Administrator
 ```
 
 ![](/assets/img/hacksmarter/welcome/01.webp)
@@ -238,9 +238,6 @@ INFO: Done in 00M 51S
 INFO: Compressing output into 20261207130153_bloodhound.zip
 ```
 
-(The TGT warning is just missing DNS for `dc01.welcome.local` — no `/etc/hosts` entry. Collection
-completes over LDAP either way.)
-
 ### Hop 1 — HR has GenericAll over i.park
 
 ![](/assets/img/hacksmarter/welcome/09.webp)
@@ -327,11 +324,8 @@ Certipy v5.1.0 - by Oliver Lyak (ly4k)
 [*] Trying to retrieve NT hash for 'administrator'
 [*] Got hash for 'administrator@welcome.local': aad3b435b51404eeaad3b435b51404ee:0cf1b799460a39c852068b7c0574677a
 ```
+getting administrator ntlm hash from the pfx certificate.
 
-Note the warning: the certificate carries **no object SID**, which under strong certificate
-mapping (KB5014754) is exactly the case hardened DCs reject. It worked here because the DC is
-in the permissive mode — in a hardened environment you'd add `-sid` to bind the SID into the
-certificate.
 
 Pass-the-hash to confirm:
 
@@ -353,6 +347,8 @@ Domain Admin on the DC. `root.txt` off the Administrator desktop, in a WinRM ses
 
 ![](/assets/img/hacksmarter/welcome/14.webp)
 
+
+<!--
 ## Takeaways
 
 - **A password-protected document is not a secret.** The HR share was readable by every
@@ -377,3 +373,4 @@ Domain Admin on the DC. `root.txt` off the Administrator desktop, in a WinRM ses
   working and being rejected. Enforcing strong certificate mapping (KB5014754, full mode) kills
   the naive ESC1 request — and is the reason "ESC1 still works" is not a safe assumption in
   2026.
+  -->
