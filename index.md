@@ -10,14 +10,14 @@ title: Home
   <a class="qbtn" href="/posts/vulnhub/"><span>VulnHub</span><b>4</b></a>
   <a class="qbtn" href="/posts/PTD/"><span>PwnTillDawn</span><b>17</b></a>
   <a class="qbtn" href="/posts/SecDojo/"><span>SecDojo</span><b>11</b></a>
-  <a class="qbtn" href="/posts/HackSmarter/"><span>HackSmarter</span><b>3</b></a>
+  <a class="qbtn" href="/posts/HackSmarter/"><span>HackSmarter</span><b>5</b></a>
   <a class="qbtn" href="/posts/Article/"><span>Articles</span><b>10</b></a>
 </div>
 
 <section class="wgroup" id="hack-smarter-christmas-2026">
   <header class="wgroup-head">
     <h2>Hack Smarter Christmas 2026</h2>
-    <span class="count">3</span>
+    <span class="count">5</span>
   </header>
   <ul class="cards">
     <li class="card" data-tags="active directory assume breach adcs esc1" data-title="hacksmarter -- welcome">
@@ -25,6 +25,20 @@ title: Home
         <span class="cdate">Dec 07 2026</span>
         <span class="ctitle">HackSmarter -- Welcome</span>
         <span class="ctags"><span class="tag">Assume Breach</span><span class="tag">ADCS ESC1</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="mssql sysadmin seimpersonate printspoofer keepass smb" data-title="hacksmarter -- new hire">
+      <a href="https://n16hth4wk07.github.io/posts/HackSmarter/NewHire.html">
+        <span class="cdate">Dec 07 2026</span>
+        <span class="ctitle">HackSmarter -- New Hire</span>
+        <span class="ctags"><span class="tag">MSSQL Impersonate</span><span class="tag">PrintSpoofer</span></span>
+      </a>
+    </li>
+    <li class="card" data-tags="windows vdi local privesc writable service binary putty" data-title="hacksmarter -- edge">
+      <a href="https://n16hth4wk07.github.io/posts/HackSmarter/Edge.html">
+        <span class="cdate">Dec 06 2026</span>
+        <span class="ctitle">HackSmarter -- Edge</span>
+        <span class="ctags"><span class="tag">Writable Service Binary</span><span class="tag">Hardcoded Creds</span></span>
       </a>
     </li>
     <li class="card" data-tags="easy active directory machine acl abuse adcs" data-title="hacksmarter -- arasaka">
