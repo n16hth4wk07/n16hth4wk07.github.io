@@ -7,11 +7,10 @@ description: "Assume-breach workstation: readable-writable operations share, a s
 
 ## Description
 
-Assume-breach Windows workstation. One credential, no exploit chain, and a single host:
-`VANTARAOPS` (`10.0.28.242`, Windows 11 / Server 2025 Build 26100, workgroup `VantaraOps`, SMB
-signing **disabled**). The box is the "plant operations" side of a fake industrial company:
-an operations share, a VDI portal, and a monitoring service — each of which leaks the next
-credential.
+Assume-breach Windows workstation. one cred, one host: `VANTARAOPS` (`10.0.28.242`,
+Windows 11 / Server 2025 Build 26100, workgroup `VantaraOps`, smb signing off).
+
+every step here is a leaked credential, no exploit.
 
 Starting credential:
 
@@ -59,8 +58,7 @@ SMB  10.0.28.242  445  VANTARAOPS  IPC$         READ           Remote IPC
 SMB  10.0.28.242  445  VANTARAOPS  VantaraOps   READ,WRITE     Vantara Industries Operations Share
 ```
 
-Two things jump out: SMB signing is off, and a regular user has **write** access to the
-operations share.
+smb signing off, and a normal user can write to the ops share.
 
 ![](/assets/img/hacksmarter/edge/02.webp)
 
@@ -133,9 +131,8 @@ endlocal
 
 ![](/assets/img/hacksmarter/edge/05.webp)
 
-A scheduled task runs this script, and the script lives on a share that `jmorris` can write
-to. That is a "write-anywhere-it-runs" primitive if the task runs as somebody better than a
-standard user — worth remembering, but it was not the path taken here.
+a scheduled task runs this script, and the script sits on a share we can write to. didn't use it
+here, but it's a finding on its own.
 
 ## Foothold
 
@@ -208,8 +205,7 @@ Info: Download successful!
 
 ![](/assets/img/hacksmarter/edge/10.webp)
 
-The portal compares the entered password against a **literal**. No hashing, no directory
-lookup — so the credential in the binary is not just a hint, it's the account:
+the portal compares the password against a literal. no hashing, no directory lookup.
 
 ```shell
 ┌──(n16hth4wk㉿n16hth4wk-sec)-[~/Documents/HackSmarter/Edge]
@@ -231,16 +227,14 @@ RDP  10.0.28.242  3389  VANTARAOPS  [+] VantaraOps\svc_vdi:V@ntara#Ops1 (Pwn3d!)
 
 ![](/assets/img/hacksmarter/edge/12.webp)
 
-RDP lands on a kiosk, not a desktop: **Plant Operations VDI — Secure Remote Terminal,
-Plant 2 — CNC Division**. The portal's own login box appears, and it accepts the same
-`svc_vdi` credential we pulled out of the source:
+rdp lands on a kiosk, not a desktop. the portal login box takes the same `svc_vdi` creds
+from the source:
 
 ![](/assets/img/hacksmarter/edge/13.webp)
 
 ![](/assets/img/hacksmarter/edge/14.webp)
 
-Behind the kiosk is an operator desktop with cmd windows already sitting at `C:\Scripts`,
-running as `vantaraops\svc_vdi`:
+behind the kiosk is an operator desktop with cmd windows at `C:\Scripts` as `vantaraops\svc_vdi`:
 
 ![](/assets/img/hacksmarter/edge/15.webp)
 
@@ -271,8 +265,7 @@ SERVICE_NAME: VantaraMonitor
 
 ![](/assets/img/hacksmarter/edge/16.webp)
 
-A `LocalSystem`, `AUTO_START` service whose binary sits in `C:\ProgramData` — a user-writable
-directory by default. The ACL confirms it:
+localsystem, auto_start, binary in `C:\ProgramData`. the acl:
 
 ```bat
 C:\Scripts>icacls C:\ProgramData\VantaraMonitor\VantaraMonitor.exe
@@ -282,9 +275,8 @@ C:\ProgramData\VantaraMonitor\VantaraMonitor.exe VANTARAOPS\svc_vdi:(I)(F)
                                                  BUILTIN\Users:(I)(RX)
 ```
 
-`svc_vdi` has full control of the file — but not of the service. Overwriting a running
-executable fails, so the trick is to rename it first (allowed while running), then drop a
-payload in its place:
+we have full control of the file but not the service. can't overwrite a running exe, so rename
+it first, then drop the payload:
 
 ```bat
 C:\Scripts>move C:\ProgramData\VantaraMonitor\VantaraMonitor.exe C:\ProgramData\VantaraMonitor\VantaraMonitor.exe.txt
@@ -312,10 +304,9 @@ C:\Scripts>sc start VantaraMonitor
 Access is denied.
 ```
 
-The primitive is real — **file write on a LocalSystem auto-start binary** — but it is gated on
-something we cannot trigger: a service restart we can't request, or a reboot we don't have.
-It converts the moment the host reboots or the monitor's own recovery policy kicks in. On an
-engagement that's worth reporting as a standing foothold even when you can't fire it yourself.
+file write on a localsystem auto-start binary, so the swap is staged — but starting the service
+needs rights svc_vdi doesn't have. it's gated on a restart we can't trigger, or a reboot. report
+it as a standing escalation, not as SYSTEM we never had.
 
 ### The pivot instead
 
@@ -344,8 +335,7 @@ Write-Host "PuTTY session '$session' created."
 
 ![](/assets/img/hacksmarter/edge/18.webp)
 
-A PuTTY session definition written into the registry by a provisioning script — password in
-plaintext, in a file, in a user profile:
+a putty session definition dropped by a provisioning script, password in plaintext:
 
 ```shell
 ┌──(n16hth4wk㉿n16hth4wk-sec)-[~/Documents/HackSmarter/Edge]
@@ -376,6 +366,7 @@ Its_N0t_a Bug its a F3atur3
 
 ![](/assets/img/hacksmarter/edge/20.webp)
 
+<!--
 ## Takeaways
 
 - **SMB signing off plus a writable share is two findings, not one.** Signing off invites
@@ -397,3 +388,4 @@ Its_N0t_a Bug its a F3atur3
   management host it belongs to (`10.10.10.25:22`) — a second target handed over for free.
   Session files, `*.rdp`, `unattend.xml`, and `.ps1` provisioning scripts belong in the same
   sweep as `web.config`.
+  -->
